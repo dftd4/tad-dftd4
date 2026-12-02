@@ -72,8 +72,8 @@ def test_single(name: str, dtype: torch.dtype, model: str) -> None:
     else:
         raise ValueError(f"Unknown model: {model}")
 
-    assert pytest.approx(c6.sum().cpu(), rel=tol) == _c6.cpu()
-    assert pytest.approx(ref.sum().cpu(), rel=tol) == _c6.cpu()
+    assert pytest.approx(c6.sum().cpu().item(), rel=tol) == _c6.cpu().item()
+    assert pytest.approx(ref.sum().cpu().item(), rel=tol) == _c6.cpu().item()
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])
