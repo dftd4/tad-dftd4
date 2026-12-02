@@ -66,7 +66,10 @@ def single(name: str, dtype: torch.dtype) -> None:
     _cn, _, _c6, _ = get_properties(numbers, positions)
 
     assert pytest.approx(cn.cpu(), rel=tol) == _cn.cpu()
-    assert pytest.approx(c6ref.cpu(), rel=tol) == _c6.sum((-2, -1)).cpu()
+    assert (
+        pytest.approx(c6ref.cpu().item(), rel=tol)
+        == _c6.sum((-2, -1)).cpu().item()
+    )
 
     # Manually calculate C6 values
 
@@ -80,8 +83,8 @@ def single(name: str, dtype: torch.dtype) -> None:
 
     assert c6ref.shape == c61.shape
     assert c6ref.shape == c62.shape
-    assert pytest.approx(c6ref.cpu(), rel=tol) == c61.cpu()
-    assert pytest.approx(c6ref.cpu(), rel=tol) == c62.cpu()
+    assert pytest.approx(c6ref.cpu().item(), rel=tol) == c61.cpu().item()
+    assert pytest.approx(c6ref.cpu().item(), rel=tol) == c62.cpu().item()
 
 
 @pytest.mark.parametrize("dtype", [torch.float, torch.double])

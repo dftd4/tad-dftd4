@@ -21,8 +21,8 @@ channels:
   - pytorch
 dependencies:
   - numpy
-  - python>=3.8
-  - pytorch>=2.3.0,<3
+  - python>=3.10
+  - pytorch>=2.7.0,<3
   - tad-mctc==0.8.0
   - tad-multicharge==0.6.0
   - tomli

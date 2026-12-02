@@ -26,7 +26,7 @@ Fortran GitHub repository.
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional, Type, TypedDict
+from typing import TypedDict
 
 from pydantic import BaseModel, Field
 from tad_mctc.typing import Tensor
@@ -112,7 +112,7 @@ class BaseParams(BaseModel):
     s6: float = Field(1.0)
     s8: float = Field(1.0)
     s10: float = Field(0.0)
-    doi: Optional[str] = Field(None, description="Optional reference")
+    doi: str | None = Field(None, description="Optional reference")
 
 
 class RationalParams(BaseParams):
@@ -149,7 +149,7 @@ class OptimisedPowerParams(BaseParams):
     bet: float
 
 
-PARAM_MODELS: dict[Variant, Type[BaseParams]] = {
+PARAM_MODELS: dict[Variant, type[BaseParams]] = {
     Variant.bj: RationalParams,
     Variant.bj_eeq_atm: RationalParams,  # same functional form
     Variant.zero: ZeroParams,

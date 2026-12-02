@@ -26,9 +26,10 @@ Fortran GitHub repository.
 
 from __future__ import annotations
 
+from collections.abc import MutableMapping
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, MutableMapping
+from typing import Any
 
 from .base import Param
 
